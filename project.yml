@@ -1,0 +1,100 @@
+name: Sukoon
+options:
+  bundleIdPrefix: com.yassir
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: N3N598V9UD
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  Sukoon:
+    type: application
+    platform: iOS
+    sources:
+      - Sukoon
+      - Shared
+    info:
+      path: Sukoon/Info.plist
+      properties:
+        CFBundleDisplayName: Sukoon
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+    # NOTE: Family Controls needs a PAID Apple Developer account.
+    # With a free Personal Team keep it commented out (blocking disabled).
+    # When you join the Developer Program: uncomment it here and in
+    # SukoonMonitor below, then run `xcodegen generate`.
+    entitlements:
+      path: Sukoon/Sukoon.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yassir.sukoon
+      #  com.apple.developer.family-controls: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yassir.sukoon
+    dependencies:
+      - target: SukoonMonitor
+      - target: SukoonWidgets
+
+  SukoonMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - SukoonMonitor
+      - Shared
+    info:
+      path: SukoonMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: SukoonMonitor
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SukoonMonitorExtension
+    entitlements:
+      path: SukoonMonitor/SukoonMonitor.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yassir.sukoon
+      #  com.apple.developer.family-controls: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yassir.sukoon.monitor
+
+  SukoonWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - SukoonWidgets
+      - Shared
+    info:
+      path: SukoonWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Sukoon
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: SukoonWidgets/SukoonWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.yassir.sukoon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yassir.sukoon.widgets
+
+schemes:
+  Sukoon:
+    build:
+      targets:
+        Sukoon: all
+    run:
+      config: Debug
+      storeKitConfiguration: Sukoon.storekit

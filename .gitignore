@@ -1,0 +1,8 @@
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+build/
+
+# The landing page + privacy policy live in their own repo (Yassir2126/sukoon)
+website/
