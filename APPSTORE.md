@@ -15,7 +15,7 @@ Everything you need to fill in App Store Connect. Copy-paste ready.
 | **Secondary category** | Health & Fitness |
 | **Age rating** | 4+ (answer "No" to everything in the questionnaire) |
 | **Price** | Free (with in-app subscription) |
-| **Privacy Policy URL** | `https://yassir2126.github.io/sukoon/privacy/` |
+| **Privacy Policy URL** | `https://yassir2126.github.io/sukoon-ios/privacy/` |
 
 ## 2. Promotional text (170 chars, editable anytime without review)
 

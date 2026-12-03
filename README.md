@@ -190,7 +190,7 @@ L'abonnement passe par **StoreKit 2** : Apple gère l'essai, la facturation, le 
 
 Tout reste sur l'iPhone : pas de compte, pas de serveur, pas d'analytics, pas de publicité. Sukoon ne peut même pas voir le nom des applis que tu bloques : Apple ne lui transmet que des jetons opaques.
 
-La politique de confidentialité et la page de présentation sont dans un dépôt séparé, [Yassir2126/sukoon](https://github.com/Yassir2126/sukoon), publié sur <https://yassir2126.github.io/sukoon/>.
+La politique de confidentialité et la page de présentation sont dans le dossier [`docs/`](docs/) de ce dépôt, publié avec GitHub Pages sur <https://yassir2126.github.io/sukoon-ios/> (politique : <https://yassir2126.github.io/sukoon-ios/privacy/>).
 
 ## Comment fonctionne le blocage
 

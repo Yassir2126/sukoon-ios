@@ -37,9 +37,9 @@ enum Haptics {
 }
 
 enum Legal {
-    /// Live at github.com/Yassir2126/sukoon — also paste this URL into
-    /// App Store Connect's "Privacy Policy URL" field when submitting.
-    static let privacyPolicy = URL(string: "https://yassir2126.github.io/sukoon/privacy/")!
+    /// Served by GitHub Pages from docs/privacy/ in this repo — also paste this URL
+    /// into App Store Connect's "Privacy Policy URL" field when submitting.
+    static let privacyPolicy = URL(string: "https://yassir2126.github.io/sukoon-ios/privacy/")!
     /// Apple's standard EULA — accepted by App Review for subscription apps.
     static let termsOfUse = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 }
